@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 50%, #ffb3c6 100%);
+            color: #4a0e17;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            text-align: center;
+            margin: 40px 20px 20px 20px;
+            z-index: 10;
+            animation: fadeIn 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            color: #c9184a;
+            text-shadow: 3px 3px 8px rgba(201, 24, 74, 0.2);
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #800f2f;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(128, 15, 47, 0.1);
+            margin-bottom: 40px;
+            z-index: 10;
+            text-align: center;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .timer-section {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 25px;
+            border-radius: 22px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        .timer-section h2 {
+            font-size: 1.8rem;
+            color: #c9184a;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .timer-section p {
+            font-size: 1.1rem;
+            color: #800f2f;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: linear-gradient(135deg, #ffb3c6, #ff8fa3);
+            padding: 20px 15px;
+            border-radius: 18px;
+            flex: 1;
+            min-width: 100px;
+            box-shadow: 0 8px 20px rgba(255, 143, 163, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .time-box label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #5c0620;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .love-letter {
+            margin: 45px 0;
+            line-height: 1.8;
+            font-size: 1.2rem;
+            color: #4a0e17;
+            border-left: 5px solid #ff4d6d;
+            padding: 5px 0 5px 20px;
+            text-align: left;
+            background: rgba(255, 240, 243, 0.4);
+            border-radius: 0 15px 15px 0;
+        }
+
+        .quotes-section h2 {
+            color: #c9184a;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .quote-card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            border-top: 6px solid #ff4d6d;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            text-align: left;
+            transform: rotate(calc(var(--r, 0) * 1deg));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .quote-card:hover {
+            transform: scale(1.06) rotate(0deg) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            background: #fff0f3;
+        }
+
+        .quote-card p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #5c0620;
+        }
+
+        .quote-card span {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #ff4d6d;
+            font-weight: bold;
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+
+        .surprise-btn {
+            margin-top: 40px;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .surprise-btn:hover {
+            background: linear-gradient(135deg, #c9184a, #800f2f);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(201, 24, 74, 0.5);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp 4s linear infinite;
+            z-index: 1;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.05));
+        }
+
+    
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(74, 14, 23, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transform: scale(0.7);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            color: #c9184a;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            font-size: 1.15rem;
+            color: #4a0e17;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .close-modal-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .close-modal-btn:hover {
+            background: #c9184a;
+        }
+
+    
+        footer {
+            margin: 20px 0 30px 0;
+            font-size: 0.95rem;
+            color: #800f2f;
+            z-index: 10;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Para o Meu Amor ❤️</h1>
+        <p>"De todas as definições de felicidade, a minha favorita é você."</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="timer-section">
+            <h2>O tempo voa ao seu lado...</h2>
+            <p>Estamos juntos há exatamente:</p>
+            <div class="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <label>Dias</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <label>Horas</label>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <label>Minutos</label>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <label>Segundos</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="love-letter">
+            <p><strong>meu Paulo,</strong></p>
+            <p>Fiz esse cantinho especial para deixar registrado o quanto você é essencial na minha vida e o quanto cada segundo contigo vale a pena.</p>
+        </div>
+
+        <div class="quotes-section">
+            <h2>Coisas que amo lembrar...</h2>
+            <div class="quotes-grid">
+                
+                <div class="quote-card" style="--r: -2">
+                    <p>"Sei que o amor é real porque, quando penso no futuro, o seu sorriso e seus olhos são a primeira coisa que vejo."</p>
+                    <span>Sobre o futuro</span>
+                </div>
+
+                <div class="quote-card" style="--r: 1.5">
+                    <p>"Te amo não só pelo que você é, mas por quem eu sou quando estou do seu lado."</p>
+                    <span>Para meu Amor❤️</span>
+                </div>
+
+                <div class="quote-card" style="--r: -1">
+                    <p>"Dentre os bilhões de sorrisos que existem por aí, o seu sempre vai ser o meu preferido."</p>
+                    <span>Só você</span>
+                </div>
+
+            </div>
+        </div>
+
+        <button class="surprise-btn" onclick="toggleModal(true)">Clique para um segredo</button>
+
+    </div>
+
+    <footer>Feito com todo o amor do mundo por Você.</footer>
+
+    <div class="modal-overlay" id="surpriseModal">
+        <div class="modal-content">
+            <h3>meu bebê</h3>
+            <p>Você é a melhor parte de todos os meus dias. Obrigado por ser exatamente quem você é. EU TE AMO INFINITOOOO!!! 💖✨</p>
+            <button class="close-modal-btn" onclick="toggleModal(false)">Fechar ❤️</button>
+        </div>
+    </div>
+
+    <script>
+       
+       const dataInicio = new Date(2026, 4, 27, 0, 0, 0);
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - dataInicio;
+
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = dias.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = horas.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutos.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = segundos.toString().padStart(2, '0');
+        }
+
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+
+    
+        function criarCoracao() {
+            const arrCoracoes = ['❤️', '💖', '💝', '💕', '🌸'];
+            const coracao = document.createElement('div');
+            coracao.classList.add('heart');
+            
+            coracao.innerText = arrCoracoes[Math.floor(Math.random() * arrCoracoes.length)];
+            coracao.style.left = Math.random() * 100 + "vw";
+            
+            const duracao = Math.random() * 3 + 4; 
+            coracao.style.animationDuration = duracao + "s";
+            coracao.style.fontSize = Math.random() * 12 + 14 + "px"; 
+
+            document.body.appendChild(coracao);
+
+            setTimeout(() => {
+                coracao.remove();
+            }, duracao * 1000);
+        }
+
+        setInterval(criarCoracao, 500); 
+       
+        function toggleModal(abrir) {
+            const modal = document.getElementById('surpriseModal');
+            if (abrir) {
+                modal.classList.add('active');
+            } else {
+                modal.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
